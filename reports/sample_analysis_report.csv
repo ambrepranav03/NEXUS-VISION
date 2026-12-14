@@ -1,0 +1,2 @@
+analysis_id,timestamp_utc,filename,face_id,detection_confidence,nationality_label,nationality_verification_source,policy_code,predicted_emotion,emotion_confidence_pct,estimated_age_approx,age_range,age_top_bracket,dominant_dress_colour,dress_colour_hex,dress_colour_rgb,pattern_summary
+NV-SAMPLE-FORMAT-001,2026-12-14T16:00:00Z,sample_format_diagram.jpg,1,0.982,Indian,User-Provided Verified Metadata,RULE_INDIAN,Happy,86.4,26,21–31 years,20-29,Royal Blue,#2754BA,"[39, 84, 186]",Primarily Royal Blue

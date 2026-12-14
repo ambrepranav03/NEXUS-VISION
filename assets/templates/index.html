@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS VISION AI – Intelligent Image Analysis System</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <!-- Animated Ambient Gradient Mesh & Floating Particles -->
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <img src="/assets/icons/logo.svg" alt="NEXUS VISION AI Logo" class="brand-logo" />
+        <div>
+          <div class="brand-title">NEXUS VISION AI</div>
+          <div class="brand-sub">Intelligent Image Analysis</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <button class="nav-item active" data-page="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Home Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="upload">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span>Image Upload Studio</span>
+          <span class="nav-badge" id="nav-queue-count">0</span>
+        </button>
+        <button class="nav-item" data-page="analysis">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="2"/></svg>
+          <span>AI Analysis</span>
+        </button>
+        <button class="nav-item" data-page="results">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>Results Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Reports &amp; History</span>
+          <span class="nav-badge" id="nav-history-count">0</span>
+        </button>
+        <button class="nav-item" data-page="about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span>About &amp; Responsible AI</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="device-pill">
+          <span class="status-dot"></span>
+          <div>
+            <div style="font-weight:700; color:#fff;" id="sidebar-device">Detecting compute...</div>
+            <div style="font-size:0.7rem; color:var(--text-muted);" id="sidebar-detector">Local Inference Engine</div>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btn-preload-models" style="width:100%;">
+          Preload Vision Models
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">☰</button>
+          <div class="page-breadcrumb" id="page-breadcrumb">Page 1 · Home Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <span class="privacy-badge">● Ephemeral In-Memory Processing</span>
+          <button class="btn btn-primary btn-sm" data-goto="upload">+ New Analysis</button>
+        </div>
+      </header>
+
+      <!-- ===============================================================
+           PAGE 1: HOME DASHBOARD
+           =============================================================== -->
+      <section class="page-section active" id="page-home">
+        <div class="hero-banner">
+          <div class="hero-eyebrow">⚡ Responsible Computer Vision · Local PyTorch + OpenCV</div>
+          <h1 class="hero-title">NEXUS VISION AI – Intelligent Image Analysis System</h1>
+          <p class="hero-desc">
+            Upload single or multi-person photographs for multi-face detection, pretrained Vision Transformer
+            facial expression &amp; approximate age estimation, OpenCV garment colour segmentation, and
+            policy-driven conditional reporting — executed 100% locally with strict Responsible AI safeguards.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-goto="upload">Start Analysis →</button>
+            <button class="btn btn-secondary" data-goto="about">Architecture &amp; Responsible AI</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Session Analyses</div>
+            <div class="stat-value" id="stat-analyses">0</div>
+            <div class="stat-sub">Processed locally in memory</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Faces Detected</div>
+            <div class="stat-value" id="stat-faces">0</div>
+            <div class="stat-sub">Multi-face YuNet / OpenCV</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Avg Processing Time</div>
+            <div class="stat-value" id="stat-latency">—</div>
+            <div class="stat-sub" id="stat-device-badge">CPU / GPU Auto</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Nationality Safeguard</div>
+            <div class="stat-value" style="font-size:1.35rem; margin-top:6px;">Verified Only</div>
+            <div class="stat-sub">Never inferred from appearance</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Conditional Output Policy Matrix</div>
+              <span class="meta-chip">Modular Decision Engine</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Verified Nationality</th>
+                    <th>Displayed Fields</th>
+                    <th>Omitted Fields</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Indian</strong></td>
+                    <td>Nationality, Approx. Age, Emotion, Dress Colour</td>
+                    <td>None</td>
+                  </tr>
+                  <tr>
+                    <td><strong>United States</strong></td>
+                    <td>Nationality, Approx. Age, Emotion</td>
+                    <td>Dress Colour</td>
+                  </tr>
+                  <tr>
+                    <td><strong>African Category</strong></td>
+                    <td>Nationality Category, Emotion, Dress Colour</td>
+                    <td>Age</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Other Verified</strong></td>
+                    <td>Verified Nationality, Emotion</td>
+                    <td>Age, Dress Colour</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Unknown</strong></td>
+                    <td>"Nationality unknown", Emotion</td>
+                    <td>Age, Dress Colour</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Recent Analysis History</div>
+              <button class="btn btn-secondary btn-sm" data-goto="reports">View All</button>
+            </div>
+            <div id="home-recent-history">
+              <p class="card-subtitle">No analyses run yet in this session. Upload an image to get started.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title">Technology Highlights</div>
+            <span class="meta-chip verified">100% Local · Zero Paid APIs</span>
+          </div>
+          <div class="grid-3">
+            <div class="tech-card">
+              <span class="tech-tag">OpenCV YuNet DNN</span>
+              <h4>Multi-Face Detection</h4>
+              <p class="card-subtitle">Millisecond ONNX face detection with 5-point landmarks, bounding boxes, and automatic Haar fallback.</p>
+            </div>
+            <div class="tech-card">
+              <span class="tech-tag">Hugging Face ViT</span>
+              <h4>Age &amp; Expression Models</h4>
+              <p class="card-subtitle">Pretrained Vision Transformers (FairFace age brackets + 7-class FER/AffectNet facial expressions).</p>
+            </div>
+            <div class="tech-card">
+              <span class="tech-tag">GrabCut + CIE Lab K-Means</span>
+              <h4>Clothing Colour Segmentation</h4>
+              <p class="card-subtitle">Anatomical torso localization, foreground segmentation, skin exclusion, and perceptual Lab clustering.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 2: IMAGE UPLOAD STUDIO
+           =============================================================== -->
+      <section class="page-section" id="page-upload">
+        <div class="rai-banner">
+          <div>🛡️</div>
+          <div>
+            <strong>Verified Nationality Metadata Policy:</strong> Nationality, ethnicity, and citizenship
+            cannot be determined from facial appearance or skin tone. NEXUS VISION AI never guesses
+            nationality visually. Select a verified nationality label below or leave it as
+            <em>Unknown / Not provided</em>.
+          </div>
+        </div>
+
+        <div class="glass-card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Image Upload Studio</div>
+              <div class="card-subtitle">Supports single or multiple images · JPG, JPEG, PNG, WEBP (max 15 MB each)</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" id="btn-clear-queue" disabled>Clear All Images</button>
+              <button class="btn btn-primary btn-sm" id="btn-proceed-analysis" disabled>Proceed to AI Analysis →</button>
+            </div>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="file-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden />
+            <input type="file" id="replace-file-input" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden />
+            <div class="dropzone-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 style="margin-bottom:6px;">Drag &amp; drop person photographs here</h3>
+            <p class="card-subtitle" style="margin-bottom:16px;">Or click below to browse from your computer · Multiple images supported</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-browse-files">Browse Images</button>
+          </div>
+
+          <!-- Batch default nationality helper -->
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; gap:12px; padding:14px; border-radius:12px; background:rgba(15,23,48,0.55); border:1px solid var(--border-glass); margin-bottom:18px;">
+            <div style="flex:1; min-width:200px;">
+              <label class="form-label" for="batch-nationality">Quick-Apply Verified Nationality to All Queued Images</label>
+              <select class="form-select" id="batch-nationality">
+                <option value="Unknown">Unknown / Not provided</option>
+                <option value="Indian">Indian</option>
+                <option value="United States">United States</option>
+                <option value="African">African category</option>
+                <option value="Other">Other (Verified)</option>
+              </select>
+            </div>
+            <div style="flex:1; min-width:200px;">
+              <label class="form-label" for="batch-source">Verification Source</label>
+              <select class="form-select" id="batch-source">
+                <option value="user_metadata">User-Provided Verified Metadata</option>
+                <option value="labelled_dataset">Trusted Labelled Dataset</option>
+              </select>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-apply-batch">Apply to Queue</button>
+          </div>
+
+          <div id="upload-queue" class="upload-queue">
+            <p class="card-subtitle">No images queued yet. Drop or browse photographs above to preview dimensions, size, and configure verified metadata.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 3: AI ANALYSIS STUDIO
+           =============================================================== -->
+      <section class="page-section" id="page-analysis">
+        <div id="analysis-alert-box"></div>
+
+        <div class="grid-2" style="grid-template-columns: 1.45fr 1fr;">
+          <div class="glass-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Live Visual Inspection &amp; Scanning Stage</div>
+                <div class="card-subtitle" id="scanner-filename">Select or upload images in Image Upload Studio</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <select class="form-select" id="analysis-image-selector" style="width:auto; min-width:160px; padding:7px 10px;"></select>
+              </div>
+            </div>
+
+            <div class="scanner-stage" id="scanner-stage">
+              <div id="scanner-placeholder" style="text-align:center; padding:32px; color:var(--text-muted);">
+                <p style="margin-bottom:12px;">No image loaded for scanning.</p>
+                <button class="btn btn-secondary btn-sm" data-goto="upload">Go to Image Upload Studio</button>
+              </div>
+              <img id="scanner-preview-img" alt="Image preview" style="display:none;" />
+              <div class="scan-overlay">
+                <div class="scan-grid"></div>
+                <div class="scan-beam"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="display:flex; flex-direction:column; gap:16px;">
+            <div class="card-title">Inference Pipeline Control</div>
+
+            <div class="pulse-core">
+              <div class="pulse-ring" id="analysis-pulse-ring"></div>
+              <div style="flex:1;">
+                <div style="font-weight:700; font-size:0.95rem;" id="analysis-status-title">Ready to Analyze</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);" id="analysis-status-sub">
+                  Models run locally via PyTorch &amp; OpenCV. First run may download pretrained Hugging Face weights.
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="analysis-progress-bar"></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="padding:14px; border-radius:12px; background:rgba(15,23,48,0.55); border:1px solid var(--border-glass); font-size:0.84rem;" id="analysis-queue-summary">
+              Queue empty. Add photographs in the Upload Studio first.
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:auto;">
+              <button class="btn btn-primary" id="btn-start-analysis" disabled>
+                ⚡ Start AI Analysis
+              </button>
+              <button class="btn btn-secondary" id="btn-open-results" disabled data-goto="results">
+                View Full Results Dashboard →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 4: RESULTS DASHBOARD
+           =============================================================== -->
+      <section class="page-section" id="page-results">
+        <div id="results-empty-state" class="glass-card" style="text-align:center; padding:48px 24px;">
+          <h3 style="margin-bottom:8px;">No Analysis Selected</h3>
+          <p class="card-subtitle" style="margin-bottom:18px;">Run an analysis on an uploaded photograph or load a session from History to inspect conditional results.</p>
+          <button class="btn btn-primary" data-goto="upload">Upload Photograph</button>
+        </div>
+
+        <div id="results-workspace" style="display:none;">
+          <!-- Batch Selector & Quick Export Bar -->
+          <div class="glass-card" style="padding:16px 20px; margin-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <strong style="font-size:0.9rem;">Active Session:</strong>
+              <select class="form-select" id="results-session-selector" style="width:auto; min-width:240px; padding:8px 12px;"></select>
+              <span class="meta-chip" id="results-policy-badge">POLICY</span>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-secondary btn-sm" id="btn-zoom-annotated">🔍 Zoom Image</button>
+              <button class="btn btn-secondary btn-sm" id="btn-quick-pdf">PDF Report</button>
+              <button class="btn btn-secondary btn-sm" id="btn-quick-json">JSON</button>
+              <button class="btn btn-secondary btn-sm" id="btn-quick-csv">CSV</button>
+            </div>
+          </div>
+
+          <div id="results-warning-container"></div>
+
+          <!-- Original vs Processed Interactive Comparison -->
+          <div class="glass-card" style="margin-bottom:20px;">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Original vs. Processed Detection Comparison</div>
+                <div class="card-subtitle" id="results-img-meta">Drag slider horizontally to compare input image against face &amp; clothing ROI annotations</div>
+              </div>
+              <span class="meta-chip verified" id="results-faces-badge">0 Faces</span>
+            </div>
+
+            <div class="compare-container" id="compare-container">
+              <div class="compare-layer">
+                <img id="compare-processed-img" alt="Processed annotated output" />
+              </div>
+              <div class="compare-layer compare-top" id="compare-top-layer">
+                <img id="compare-original-img" alt="Original uploaded photograph" />
+              </div>
+              <span class="compare-label left">Original</span>
+              <span class="compare-label right">Annotated AI Output</span>
+              <div class="compare-divider" id="compare-divider">
+                <div class="compare-handle">⇄</div>
+              </div>
+              <input type="range" min="0" max="100" value="50" class="compare-range" id="compare-range" aria-label="Comparison slider" />
+            </div>
+          </div>
+
+          <!-- Active Policy Description -->
+          <div class="rai-banner" id="results-policy-banner" style="margin-bottom:18px;"></div>
+
+          <!-- Individual Face Selector + Strictly Conditional Result Cards -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Individual Detected Face Cards</div>
+              <div class="card-subtitle">Only fields authorized by the verified nationality rule are rendered below</div>
+            </div>
+            <div class="face-tabs" id="face-tabs"></div>
+            <div class="results-cards-grid" id="results-cards-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 5: REPORTS & ANALYSIS HISTORY
+           =============================================================== -->
+      <section class="page-section" id="page-reports">
+        <div class="glass-card" style="margin-bottom:20px;">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Complete Analysis Summary &amp; Export Center</div>
+              <div class="card-subtitle">Generate clean PDF, JSON, and CSV reports for the currently selected session</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="btn-report-pdf" disabled>⬇ Download PDF Report</button>
+              <button class="btn btn-secondary btn-sm" id="btn-report-json" disabled>⬇ Download JSON</button>
+              <button class="btn btn-secondary btn-sm" id="btn-report-csv" disabled>⬇ Export CSV</button>
+            </div>
+          </div>
+          <div id="report-summary-preview">
+            <p class="card-subtitle">Run an analysis or click "Inspect" on any history entry below to preview its complete report summary.</p>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Ephemeral Analysis History</div>
+              <div class="card-subtitle">Stored only in local RAM during this session — never written permanently without consent</div>
+            </div>
+            <button class="btn btn-danger btn-sm" id="btn-purge-history">🗑 Clear &amp; Delete All Session Data</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Preview</th>
+                  <th>Analysis ID</th>
+                  <th>File</th>
+                  <th>Verified Nationality</th>
+                  <th>Faces</th>
+                  <th>Latency</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No analyses recorded in this session yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           PAGE 6: ABOUT PROJECT, EVALUATION & RESPONSIBLE AI
+           =============================================================== -->
+      <section class="page-section" id="page-about">
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="glass-card">
+            <div class="card-title" style="margin-bottom:12px;">Project Overview &amp; ML Architecture</div>
+            <p class="card-subtitle" style="margin-bottom:14px; color:var(--text-secondary);">
+              <strong>NEXUS VISION AI</strong> is a modular computer vision platform combining OpenCV deep
+              face detection, Hugging Face Vision Transformers (PyTorch), perceptual colour segmentation,
+              and a deterministic conditional policy engine.
+            </p>
+            <ul style="padding-left:18px; color:var(--text-secondary); font-size:0.88rem; display:flex; flex-direction:column; gap:7px;">
+              <li><strong>Face Detection:</strong> OpenCV YuNet DNN (<code>face_detection_yunet_2023mar.onnx</code>) with 5-point landmarks and built-in Haar Cascade offline fallback.</li>
+              <li><strong>Nationality Handler:</strong> Strictly accepts verified user or trusted dataset metadata. Zero appearance-based classification.</li>
+              <li><strong>Age Estimation:</strong> Pretrained ViT (<code>nateraw/vit-age-classifier</code>) producing approximate age + uncertainty interval from posterior bracket probabilities.</li>
+              <li><strong>Emotion Recognition:</strong> Pretrained 7-class ViT (<code>mo-thecreator/vit-Facial-Expression-Recognition</code>) reporting calibrated softmax probabilities only for model-supported labels.</li>
+              <li><strong>Clothing Colour Detection:</strong> Anatomical torso localization, GrabCut foreground isolation, YCrCb/HSV skin masking, and Scikit-learn K-Means clustering in CIE Lab colour space.</li>
+            </ul>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-title" style="margin-bottom:12px;">Responsible AI, Privacy &amp; Limitations</div>
+            <ul style="padding-left:18px; color:var(--text-secondary); font-size:0.88rem; display:flex; flex-direction:column; gap:8px;">
+              <li><strong>No Visual Nationality/Ethnicity Guessing:</strong> Facial features and skin tone cannot determine nationality, citizenship, or African identity. Unknown labels are displayed transparently as <em>"Nationality unknown"</em>.</li>
+              <li><strong>Emotion Caution:</strong> Expression models capture visible facial muscle configurations only — never internal emotional state or intent.</li>
+              <li><strong>Approximate Age:</strong> Age predictions carry measurable uncertainty affected by lighting, pose, grooming, and training dataset demographics.</li>
+              <li><strong>Privacy by Design:</strong> Photographs are processed locally in ephemeral memory, never transmitted to paid third-party APIs, and can be wiped immediately via the History purge button.</li>
+              <li><strong>Known Limitations:</strong> Extreme occlusions, very low resolution (&lt;60px faces), heavy colour-cast lighting, and tight headshots without visible clothing reduce detection accuracy.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Model Performance &amp; Dataset Evaluation</div>
+              <div class="card-subtitle">Published model benchmarks &amp; real local evaluation via <code>eval/evaluate_models.py</code> (never fabricated)</div>
+            </div>
+            <span class="meta-chip" id="eval-status-chip">Checking evaluation data...</span>
+          </div>
+          <div id="evaluation-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Zoom Lightbox Modal -->
+  <div class="modal-backdrop" id="zoom-modal">
+    <div class="modal-panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+        <strong id="zoom-modal-title">Image Inspection</strong>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-secondary btn-sm" id="btn-zoom-out">− Zoom Out</button>
+          <button class="btn btn-secondary btn-sm" id="btn-zoom-reset">100%</button>
+          <button class="btn btn-secondary btn-sm" id="btn-zoom-in">+ Zoom In</button>
+          <button class="btn btn-danger btn-sm" id="btn-zoom-close">Close ✕</button>
+        </div>
+      </div>
+      <div class="zoom-viewport">
+        <img id="zoom-modal-img" alt="Zoomed preview" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+# NEXUS VISION AI – Intelligent Image Analysis System
+# Compatible with Python 3.10+ on Windows 11 (CPU-first, CUDA GPU auto-detected)
+
+# Web Server & Futuristic Dashboard Backend
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+
+# Computer Vision & Image Processing
+opencv-python>=4.9.0.80
+Pillow>=10.2.0
+numpy>=1.26.0,<2.3.0
+scikit-learn>=1.4.0
+
+# Deep Learning & Pretrained Vision Transformers
+torch>=2.2.0
+torchvision>=0.17.0
+transformers>=4.41.0
+safetensors>=0.4.3
+huggingface-hub>=0.23.0
+
+# Professional PDF Report Generation
+reportlab>=4.1.0

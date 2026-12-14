@@ -1,0 +1,159 @@
+{
+  "application": "NEXUS VISION AI – Intelligent Image Analysis System",
+  "analysis_id": "NV-SAMPLE-FORMAT-001",
+  "timestamp_utc": "2026-12-14T16:00:00Z",
+  "image_metadata": {
+    "filename": "sample_format_diagram.jpg",
+    "extension": "JPG",
+    "width": 640,
+    "height": 480,
+    "dimensions": "640 × 480 px",
+    "size_bytes": 42180,
+    "size_human": "41.2 KB"
+  },
+  "face_detector": "OpenCV YuNet DNN (face_detection_yunet_2023mar.onnx)",
+  "faces_detected": 1,
+  "processing_time_ms": 184,
+  "policy": {
+    "category": "Indian",
+    "show_nationality": true,
+    "show_age": true,
+    "show_emotion": true,
+    "show_dress_colour": true,
+    "policy_code": "RULE_INDIAN",
+    "policy_description": "Verified Indian nationality: Displaying Nationality, Estimated Age, Facial Expression / Emotion, and Dress Colour.",
+    "enabled_fields": [
+      "nationality",
+      "age",
+      "emotion",
+      "dress_colour"
+    ],
+    "suppressed_fields": []
+  },
+  "verified_nationality": {
+    "category": "Indian",
+    "display_label": "Indian",
+    "field_heading": "Nationality",
+    "is_verified": true,
+    "verification_source": "User-Provided Verified Metadata",
+    "custom_nationality": null,
+    "disclaimer": "Nationality is sourced strictly from verified user/dataset metadata and is never inferred from facial appearance or skin tone."
+  },
+  "faces": [
+    {
+      "face_id": 1,
+      "bbox": [
+        266,
+        82,
+        108,
+        136
+      ],
+      "detection_confidence": 0.982,
+      "policy_code": "RULE_INDIAN",
+      "enabled_fields": [
+        "nationality",
+        "age",
+        "emotion",
+        "dress_colour"
+      ],
+      "nationality": {
+        "category": "Indian",
+        "display_label": "Indian",
+        "field_heading": "Nationality",
+        "is_verified": true,
+        "verification_source": "User-Provided Verified Metadata",
+        "custom_nationality": null,
+        "disclaimer": "Nationality is sourced strictly from verified user/dataset metadata and is never inferred from facial appearance or skin tone."
+      },
+      "emotion": {
+        "predicted_emotion": "Happy",
+        "confidence": 86.4,
+        "icon": "smile",
+        "accent_color": "#22D3EE",
+        "probabilities": [
+          {
+            "label": "Happy",
+            "percentage": 86.4,
+            "probability": 0.864
+          },
+          {
+            "label": "Neutral",
+            "percentage": 8.9,
+            "probability": 0.089
+          },
+          {
+            "label": "Surprised",
+            "percentage": 2.7,
+            "probability": 0.027
+          },
+          {
+            "label": "Sad",
+            "percentage": 0.9,
+            "probability": 0.009
+          },
+          {
+            "label": "Fearful",
+            "percentage": 0.5,
+            "probability": 0.005
+          },
+          {
+            "label": "Angry",
+            "percentage": 0.4,
+            "probability": 0.004
+          },
+          {
+            "label": "Disgust",
+            "percentage": 0.2,
+            "probability": 0.002
+          }
+        ],
+        "model_id": "mo-thecreator/vit-Facial-Expression-Recognition",
+        "disclaimer": "Format demonstration sample; live analyses run pretrained ViT inference."
+      },
+      "age": {
+        "estimated_age": 26,
+        "age_range": "21–31 years",
+        "uncertainty_margin": "±5 years",
+        "top_bracket": "20-29",
+        "top_bracket_confidence": 72.8,
+        "distribution_certainty": 79.4,
+        "confidence_band": "High",
+        "model_id": "nateraw/vit-age-classifier",
+        "disclaimer": "Format demonstration sample; age estimation is approximate."
+      },
+      "dress_colour": {
+        "detected": true,
+        "dominant_color_name": "Royal Blue",
+        "rgb": [
+          39,
+          84,
+          186
+        ],
+        "hex": "#2754BA",
+        "dominant_percentage": 100.0,
+        "is_multicolored": false,
+        "pattern_summary": "Primarily Royal Blue",
+        "palette": [
+          {
+            "name": "Royal Blue",
+            "rgb": [
+              39,
+              84,
+              186
+            ],
+            "hex": "#2754BA",
+            "percentage": 100.0
+          }
+        ],
+        "roi_bbox": [
+          217,
+          242,
+          205,
+          238
+        ],
+        "segmentation_method": "GrabCut Torso Segmentation + Skin Masking + CIE Lab K-Means"
+      }
+    }
+  ],
+  "responsible_ai_notice": "Nationality is sourced strictly from verified user or dataset metadata and is never inferred from facial appearance or skin tone. Age estimates are approximate and facial expression outputs reflect visible cues only."
+}
