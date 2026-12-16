@@ -1,5 +1,7 @@
 # NEXUS VISION AI – Intelligent Image Analysis System
 
+NEXUS VISION AI is a computer vision application with an interactive GUI that previews uploaded photographs, detects faces, and predicts nationality and facial emotion. Based on the detected nationality category, a conditional rule engine dynamically displays additional insights—showing estimated age and dress colour for Indian individuals, age for United States individuals, dress colour for African individuals, and only nationality and emotion for all other nationalities.
+
 A complete, locally-hosted, Responsible AI computer vision application featuring multi-face detection, pretrained Vision Transformer emotion & approximate age estimation, OpenCV garment colour segmentation, a modular conditional decision engine, PDF/JSON/CSV report generation, and a futuristic animated dark-mode dashboard.
 
 ---
